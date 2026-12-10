@@ -11,13 +11,13 @@ describe("calculateCartTotal", () => {
     expect(calculateCartTotal({ 1: 0, 2: 0, 3: 0 }, products)).toBe(0);
   });
 
-  test("uses new_price times quantity for each item", () => {
-    // 2 shirts (2 x 50) + 1 jacket (1 x 120) = 220
-    expect(calculateCartTotal({ 1: 2, 2: 1, 3: 0 }, products)).toBe(220);
+  test("uses old_price times quantity for each item (the sale has ended)", () => {
+    // 2 shirts (2 x 80) + 1 jacket (1 x 150) = 310
+    expect(calculateCartTotal({ 1: 2, 2: 1, 3: 0 }, products)).toBe(310);
   });
 
   test("ignores items that are not in the product list", () => {
-    expect(calculateCartTotal({ 1: 1, 99: 3 }, products)).toBe(50);
+    expect(calculateCartTotal({ 1: 1, 99: 3 }, products)).toBe(80);
   });
 });
 
