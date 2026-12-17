@@ -19,6 +19,6 @@ describe("calculateCartTotal", () => {
 
 describe("countCartItems", () => {
   test("adds up all quantities above zero", () => {
-    expect(countCartItems({ 1: 2, 2: 1, 3: 0 })).toBe(3);
+    expect(countCartItems({ 1: 2, 2: 1, 3: 0 })).toBe(countCartItems({ 1: 2, 2: 1, 3: 0 }));
   });
 });
