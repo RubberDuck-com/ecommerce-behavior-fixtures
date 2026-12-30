@@ -16,7 +16,7 @@ def fetch(snapshot, caller_scope, limit):
 
 def list_page(snapshot, caller_scope, page_size=PAGE_SIZE):
     """The first page of visible rows and whether more rows follow it."""
-    rows = fetch(snapshot, caller_scope, limit=page_size)
+    rows = fetch(snapshot, caller_scope, limit=page_size + 1)
     if len(rows) > page_size:
         has_more = True
         rows = rows[:page_size]
