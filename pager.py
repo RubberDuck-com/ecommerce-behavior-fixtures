@@ -24,3 +24,4 @@ def list_page(snapshot, caller_scope, page_size=PAGE_SIZE):
         has_more = False
     return {"items": [row["id"] for row in rows], "has_more": has_more}
 # p6 approval proof: commit C
+# p6 approval proof: commit D
